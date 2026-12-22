@@ -6,6 +6,9 @@
 # open-pull-requests-limit: 0 keeps regular version updates switched OFF for
 # each ecosystem; only security updates are produced, and those are grouped
 # by the "groups" block (applies-to: security-updates).
+#
+# Only minor and patch updates are grouped. Each major upgrade gets its own PR,
+# so a breaking one cannot hold up the rest.
 version: 2
 updates:
   - package-ecosystem: "npm"
@@ -18,6 +21,9 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -28,3 +34,6 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
